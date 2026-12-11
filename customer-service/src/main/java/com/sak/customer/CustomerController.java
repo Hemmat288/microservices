@@ -2,6 +2,7 @@ package com.sak.customer;
 
 import java.util.List;
 
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -16,8 +17,16 @@ public class CustomerController {
 
     private final CustomerRepository repository;
 
+    @Value("${customer.welcome-message:no message - Config Server not reached}")
+    private String welcomeMessage;
+
     public CustomerController(CustomerRepository repository) {
         this.repository = repository;
+    }
+
+    @GetMapping("/welcome")
+    public String welcome() {
+        return welcomeMessage;
     }
 
     @PostMapping
