@@ -12,4 +12,3 @@ Hands-on Spring Cloud microservices practice.
 
 Stack: Java 21, Spring Boot 4.0.10, Spring Cloud 2025.1.5, PostgreSQL, Docker Compose.
 
-Study guide: `docs/Microservices-Study-Guide.pdf`
