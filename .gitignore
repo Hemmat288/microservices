@@ -1,0 +1,8 @@
+target/
+build/
+*.log
+logs/
+.idea/
+*.iml
+.vscode/
+HELP.md
