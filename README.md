@@ -11,4 +11,3 @@ Hands-on Spring Cloud microservices practice.
 | procuration-service | 8082 | Procurations, calls customer-service via OpenFeign + Resilience4j |
 
 Stack: Java 21, Spring Boot 4.0.10, Spring Cloud 2025.1.5, PostgreSQL, Docker Compose.
-
