@@ -42,3 +42,12 @@ jobs:
       - name: Run tests customer-service
         working-directory: customer-service
         run: mvn -B test
+      - name: Package customer-service
+        working-directory: customer-service
+        run: mvn -B package -DskipTests
+
+      - name: Upload jar
+        uses: actions/upload-artifact@v4
+        with:
+          name: customer-service-jar
+          path: customer-service/target/*.jar
