@@ -56,3 +56,9 @@ jobs:
 
       - name: List images
         run: docker images
+        
+      - name: Login to Docker Hub
+        run: echo "${{ secrets.DOCKERHUB_TOKEN }}" | docker login -u "${{ secrets.DOCKERHUB_USERNAME }}" --password-stdin
+
+      - name: Push Docker image
+        run: docker push hemmat962/customer-service:${{ github.sha }}
