@@ -22,3 +22,7 @@ jobs:
       - name: Compile customer-service
         working-directory: customer-service
         run: mvn -B compile
+        
+      - name: Run tests customer-service
+        working-directory: customer-service
+        run: mvn -B test
