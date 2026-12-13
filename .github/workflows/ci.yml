@@ -62,3 +62,19 @@ jobs:
 
       - name: Push Docker image
         run: docker push hemmat962/customer-service:${{ github.sha }}
+
+  deploy-staging:
+    needs: build
+    runs-on: ubuntu-latest
+    environment: staging
+    steps:
+      - name: Deploy to staging
+        run: echo "Deploying hemmat962/customer-service:${{ github.sha }} to STAGING"
+
+  deploy-production:
+    needs: deploy-staging
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - name: Deploy to production
+        run: echo "Deploying hemmat962/customer-service:${{ github.sha }} to PRODUCTION"
