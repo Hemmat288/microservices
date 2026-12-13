@@ -34,6 +34,7 @@ jobs:
         with:
           distribution: temurin
           java-version: '21'
+          cache: maven
 
       - name: Compile customer-service
         working-directory: customer-service
